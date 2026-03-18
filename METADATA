@@ -1,0 +1,15 @@
+name: "Mypy"
+description:
+    "Mypy is a static type checker for Python."
+
+third_party {
+  identifier {
+    type: "Git"
+    value: "https://github.com/python/mypy"
+    primary_source: true
+    version: "v1.19.1"
+  }
+  version: "v1.19.1"
+  last_upgrade_date { year: 2026 month: 3 day: 18 }
+  license_type: NOTICE
+}

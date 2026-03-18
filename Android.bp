@@ -1,0 +1,198 @@
+package {
+    default_applicable_licenses: ["external_python_mypy_license"],
+    default_visibility: ["//external/python/mypy:__subpackages__"],
+}
+
+license {
+    name: "external_python_mypy_license",
+    license_kinds: [
+        "SPDX-license-identifier-MIT",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_library_host_shared {
+    name: "librt_internal",
+    stem: "internal",
+    srcs: [
+        "mypyc/lib-rt/librt_internal.c",
+        "mypyc/lib-rt/init.c",
+        "mypyc/lib-rt/int_ops.c",
+        "mypyc/lib-rt/exc_ops.c",
+        "mypyc/lib-rt/pythonsupport.c",
+        "mypyc/lib-rt/getargsfast.c",
+    ],
+    local_include_dirs: ["mypyc/lib-rt"],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+    allow_undefined_symbols: true,
+}
+
+// Arch-specific static libraries for librt_base64
+
+cc_library_host_static {
+    name: "librt_base64_ssse3",
+    srcs: ["mypyc/lib-rt/base64/arch/ssse3/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    cflags: ["-mssse3"],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_sse41",
+    srcs: ["mypyc/lib-rt/base64/arch/sse41/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    cflags: ["-msse4.1"],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_sse42",
+    srcs: ["mypyc/lib-rt/base64/arch/sse42/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    cflags: ["-msse4.2"],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_avx",
+    srcs: ["mypyc/lib-rt/base64/arch/avx/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    cflags: ["-mavx"],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_avx2",
+    srcs: ["mypyc/lib-rt/base64/arch/avx2/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    cflags: ["-mavx2"],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_avx512",
+    srcs: ["mypyc/lib-rt/base64/arch/avx512/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    cflags: [
+        "-mavx512vl",
+        "-mavx512vbmi",
+        "-mavx512bw",
+    ],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_neon32",
+    srcs: ["mypyc/lib-rt/base64/arch/neon32/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_static {
+    name: "librt_base64_neon64",
+    srcs: ["mypyc/lib-rt/base64/arch/neon64/codec.c"],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+}
+
+cc_library_host_shared {
+    name: "librt_base64",
+    stem: "base64",
+    srcs: [
+        "mypyc/lib-rt/librt_base64.c",
+        "mypyc/lib-rt/base64/lib.c",
+        "mypyc/lib-rt/base64/codec_choose.c",
+        "mypyc/lib-rt/base64/tables/tables.c",
+        "mypyc/lib-rt/base64/arch/generic/codec.c",
+    ],
+    local_include_dirs: [
+        "mypyc/lib-rt",
+        "mypyc/lib-rt/base64",
+    ],
+    whole_static_libs: [
+        "librt_base64_ssse3",
+        "librt_base64_sse41",
+        "librt_base64_sse42",
+        "librt_base64_avx",
+        "librt_base64_avx2",
+        "librt_base64_avx512",
+        "librt_base64_neon32",
+        "librt_base64_neon64",
+    ],
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+    allow_undefined_symbols: true,
+}
+
+python_library_host {
+    name: "librt_python",
+    pkg_path: "librt",
+    shared_libs: [
+        "librt_internal",
+        "librt_base64",
+    ],
+}
+
+python_library_host {
+    name: "mypy",
+    srcs: [
+        "mypy/**/*.py",
+        "mypyc/**/*.py",
+    ],
+    exclude_srcs: ["mypy/__main__.py"],
+    data: [
+        "mypy/py.typed",
+        "mypy/typeshed/**/*",
+        "mypy/xml/*",
+    ],
+    libs: [
+        "typing_extensions",
+        "mypy_extensions",
+        "pathspec",
+        "librt_python",
+    ],
+}
+
+python_binary_host {
+    name: "mypy_cli",
+    main: "mypy/__main__.py",
+    srcs: ["mypy/__main__.py"],
+    libs: ["mypy"],
+    stem: "mypy",
+    embedded_launcher: false,
+}
