@@ -13,8 +13,20 @@ license {
     ],
 }
 
+cc_defaults {
+    name: "librt_defaults",
+    header_libs: ["py3-headers"],
+    stl: "libc++",
+    arch: {
+        x86: {
+            enabled: false,
+        },
+    },
+}
+
 cc_library_host_shared {
     name: "librt_internal",
+    defaults: ["librt_defaults"],
     stem: "internal",
     srcs: [
         "mypyc/lib-rt/librt_internal.c",
@@ -25,8 +37,6 @@ cc_library_host_shared {
         "mypyc/lib-rt/getargsfast.c",
     ],
     local_include_dirs: ["mypyc/lib-rt"],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
     allow_undefined_symbols: true,
 }
 
@@ -34,66 +44,62 @@ cc_library_host_shared {
 
 cc_library_host_static {
     name: "librt_base64_ssse3",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/ssse3/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
     cflags: ["-mssse3"],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_sse41",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/sse41/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
     cflags: ["-msse4.1"],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_sse42",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/sse42/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
     cflags: ["-msse4.2"],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_avx",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/avx/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
     cflags: ["-mavx"],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_avx2",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/avx2/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
     cflags: ["-mavx2"],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_avx512",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/avx512/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
@@ -104,34 +110,31 @@ cc_library_host_static {
         "-mavx512vbmi",
         "-mavx512bw",
     ],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_neon32",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/neon32/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_static {
     name: "librt_base64_neon64",
+    defaults: ["librt_defaults"],
     srcs: ["mypyc/lib-rt/base64/arch/neon64/codec.c"],
     local_include_dirs: [
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
 }
 
 cc_library_host_shared {
     name: "librt_base64",
+    defaults: ["librt_defaults"],
     stem: "base64",
     srcs: [
         "mypyc/lib-rt/librt_base64.c",
@@ -154,13 +157,21 @@ cc_library_host_shared {
         "librt_base64_neon32",
         "librt_base64_neon64",
     ],
-    header_libs: ["py3-headers"],
-    stl: "libc++",
     allow_undefined_symbols: true,
+}
+
+python_defaults {
+    name: "librt_python_defaults",
+    arch: {
+        x86: {
+            enabled: false,
+        },
+    },
 }
 
 python_library_host {
     name: "librt_python",
+    defaults: ["librt_python_defaults"],
     pkg_path: "librt",
     shared_libs: [
         "librt_internal",
@@ -170,6 +181,7 @@ python_library_host {
 
 python_library_host {
     name: "mypy",
+    defaults: ["librt_python_defaults"],
     srcs: [
         "mypy/**/*.py",
         "mypyc/**/*.py",
@@ -190,6 +202,7 @@ python_library_host {
 
 python_binary_host {
     name: "mypy_cli",
+    defaults: ["librt_python_defaults"],
     main: "mypy/__main__.py",
     srcs: ["mypy/__main__.py"],
     libs: ["mypy"],
