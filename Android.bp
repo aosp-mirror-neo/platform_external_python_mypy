@@ -207,5 +207,14 @@ python_binary_host {
     srcs: ["mypy/__main__.py"],
     libs: ["mypy"],
     stem: "mypy",
-    embedded_launcher: false,
+    embedded_launcher: true,
+}
+
+genrule {
+    name: "mypy_typeshed_zip",
+    srcs: ["mypy/typeshed/**/*"],
+    out: ["typeshed.zip"],
+    tools: ["soong_zip"],
+    cmd: "$(location soong_zip) -o $(out) -C external/python/mypy/mypy/typeshed -D external/python/mypy/mypy/typeshed",
+    visibility: ["//visibility:public"],
 }
