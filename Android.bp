@@ -50,7 +50,11 @@ cc_library_host_static {
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    cflags: ["-mssse3"],
+    arch: {
+        x86_64: {
+            cflags: ["-mssse3"],
+        },
+    },
 }
 
 cc_library_host_static {
@@ -61,7 +65,11 @@ cc_library_host_static {
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    cflags: ["-msse4.1"],
+    arch: {
+        x86_64: {
+            cflags: ["-msse4.1"],
+        },
+    },
 }
 
 cc_library_host_static {
@@ -72,7 +80,11 @@ cc_library_host_static {
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    cflags: ["-msse4.2"],
+    arch: {
+        x86_64: {
+            cflags: ["-msse4.2"],
+        },
+    },
 }
 
 cc_library_host_static {
@@ -83,7 +95,11 @@ cc_library_host_static {
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    cflags: ["-mavx"],
+    arch: {
+        x86_64: {
+            cflags: ["-mavx"],
+        },
+    },
 }
 
 cc_library_host_static {
@@ -94,7 +110,11 @@ cc_library_host_static {
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    cflags: ["-mavx2"],
+    arch: {
+        x86_64: {
+            cflags: ["-mavx2"],
+        },
+    },
 }
 
 cc_library_host_static {
@@ -105,11 +125,15 @@ cc_library_host_static {
         "mypyc/lib-rt",
         "mypyc/lib-rt/base64",
     ],
-    cflags: [
-        "-mavx512vl",
-        "-mavx512vbmi",
-        "-mavx512bw",
-    ],
+    arch: {
+        x86_64: {
+            cflags: [
+                "-mavx512vl",
+                "-mavx512vbmi",
+                "-mavx512bw",
+            ],
+        },
+    },
 }
 
 cc_library_host_static {
